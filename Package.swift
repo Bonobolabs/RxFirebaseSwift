@@ -6,7 +6,7 @@ import PackageDescription
 let package = Package(
     name: "RxFirebase",
     platforms: [
-        .iOS(.v13), .macOS(.v12)
+        .iOS(.v15), .macOS(.v12), .watchOS(.v8)
     ],
     products: [
         .library(
@@ -16,9 +16,8 @@ let package = Package(
     ],
     dependencies: [
         .package(
-            name: "Firebase",
             url: "https://github.com/firebase/firebase-ios-sdk.git",
-            from: "11.0.0"
+            from: "12.0.0"
         ),
         .package(
             url: "https://github.com/ReactiveX/RxSwift.git",
@@ -31,27 +30,27 @@ let package = Package(
             dependencies: [
                 .product(
                     name: "FirebaseAuth",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "FirebaseDatabase",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "FirebaseFirestore",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "FirebaseFunctions",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "FirebaseRemoteConfig",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "FirebaseStorage",
-                    package: "Firebase"
+                    package: "firebase-ios-sdk"
                 ),
                 .product(
                     name: "RxSwift",
